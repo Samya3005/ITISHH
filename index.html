@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Happyyyy Birthday🥳😍, My Whole World, My Wife❤️‍🩹</title>
+    <!-- Tailwind CSS Engine -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- Icons, Fonts, and Canvas Confetti library for high-end feel -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: #09070f;
+            overflow-x: hidden;
+        }
+        .cursive {
+            font-family: 'Dancing Script', cursive;
+        }
+        .page-section {
+            display: none;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1s cubic-bezier(0.4, 0, 0.2, 1), transform 1s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .page-section.active {
+            display: flex;
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .neon-glow-pink {
+            box-shadow: 0 0 30px rgba(236, 72, 153, 0.2);
+        }
+        .timeline-line::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(to bottom, #ec4899, #8b5cf6, #3b82f6);
+        }
+        @media (max-width: 768px) {
+            .timeline-line::before { left: 20px; }
+        }
+    </style>
+</head>
+<body class="text-gray-100 min-h-screen flex flex-col justify-between selection:bg-pink-500 selection:text-white">
+
+    <!-- Ambient Glowing Background -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        <div class="absolute top-[-20%] left-[-10%] w-[70vw] h-[70vw] bg-pink-600/10 rounded-full blur-[150px] animate-pulse"></div>
+        <div class="absolute bottom-[-10%] right-[-10%] w-[60vw] h-[60vw] bg-purple-600/10 rounded-full blur-[150px]"></div>
+    </div>
+
+    <!-- Navigation Header -->
+    <nav id="main-nav" class="hidden w-full py-5 px-6 md:px-12 flex justify-between items-center z-50 backdrop-blur-xl border-b border-white/5 fixed top-0 left-0 transition-all duration-500">
+        <div class="cursive text-2xl md:text-3xl text-transparent bg-clip-text bg-gradient-to-r from-pink-400 to-purple-400 font-bold">Forever & Always</div>
+        <div class="flex space-x-2 md:space-x-6 text-[10px] md:text-xs font-semibold tracking-widest uppercase overflow-x-auto whitespace-nowrap py-2">
+            <button onclick="showPage('intro')" class="hover:text-pink-400 transition cursor-pointer px-1">Intro</button>
+            <button onclick="showPage('letter')" class="hover:text-pink-400 transition cursor-pointer px-1">Letter</button>
+            <button onclick="showPage('timeline')" class="hover:text-pink-400 transition cursor-pointer px-1">Story</button>
+            <button onclick="showPage('capsules')" class="hover:text-pink-400 transition cursor-pointer px-1">Wishes & Goals</button>
+            <button onclick="showPage('game')" class="hover:text-pink-400 transition cursor-pointer px-1">Arcade</button>
+            <button onclick="showPage('reasons')" class="hover:text-pink-400 transition cursor-pointer px-1">Reasons</button>
+        </div>
+    </nav>
+
+    <!-- Main Container Layout -->
+    <main class="flex-grow flex items-center justify-center z-10 px-4 pt-28 pb-16 w-full">
+
+        <!-- SECTION 0: VAULT SECURITY ENTRY -->
+        <section id="gate" class="page-section active flex flex-col items-center justify-center max-w-md mx-auto text-center mt-[-40px]">
+            <div class="w-20 h-20 bg-pink-500/10 rounded-3xl flex items-center justify-center border border-pink-500/20 mb-6 text-pink-400 text-3xl animate-pulse">
+                <i class="fas fa-lock"></i>
+            </div>
+            <h2 class="text-2xl font-bold tracking-tight mb-2">Identity Verification Required</h2>
+            <p class="text-sm text-gray-400 mb-6 leading-relaxed">Enter your birth date to unlock your personal birthday space.</p>
+            <div class="w-full flex space-x-3 justify-center mb-4">
+                <input type="text" id="pass-day" placeholder="DD" maxlength="2" class="w-16 py-3 bg-white/5 border border-white/10 rounded-xl text-center font-bold text-xl focus:border-pink-500 focus:outline-none text-white">
+                <input type="text" id="pass-month" placeholder="MM" maxlength="2" class="w-16 py-3 bg-white/5 border border-white/10 rounded-xl text-center font-bold text-xl focus:border-pink-500 focus:outline-none text-white">
+            </div>
+            <button onclick="verifyAccess()" class="w-full py-3.5 bg-gradient-to-r from-pink-500 to-purple-600 rounded-xl font-semibold tracking-wider text-sm shadow-lg shadow-pink-500/10 hover:scale-[1.02] active:scale-[0.98] transition cursor-pointer">
+                ACCESS VAULT
+            </button>
+            <p id="gate-error" class="text-xs text-red-400 mt-3 font-medium opacity-0 transition-opacity"></p>
+        </section>
+
+        <!-- SECTION 1: HERO OVERVIEW -->
+        <section id="intro" class="page-section flex-col items-center text-center max-w-3xl mx-auto">
+            <span class="text-xs uppercase tracking-[0.6em] text-pink-500 font-bold mb-4 block">30th May</span>
+            <h1 class="text-4xl md:text-7xl font-extrabold tracking-tight mb-6 leading-none">
+                Happy Birthday, <br>
+                <span class="cursive text-transparent bg-clip-text bg-gradient-to-r from-pink-400 via-purple-400 to-indigo-400 font-normal normal-case block pt-4">My Beautiful Universe</span>
+            </h1>
+            <p class="text-gray-400 text-base md:text-lg mb-8 max-w-xl leading-relaxed">
+                I designed every pixel here to show you exactly how much you mean to me😊. Take your time, look around, and click through everything. 
+            </p>
+            <button onclick="showPage('letter')" class="px-8 py-4 bg-white text-gray-950 font-bold rounded-full shadow-xl hover:scale-105 transition duration-300 cursor-pointer text-sm tracking-wider uppercase">
+                Step Inside <i class="fas fa-heart ml-2 text-pink-500 animate-pulse"></i>
+            </button>
+        </section>
+
+        <!-- SECTION 2: GREETING PARCHMENT NOTE -->
+        <section id="letter" class="page-section flex-col items-center text-center max-w-xl mx-auto w-full">
+            <h2 class="text-3xl font-bold mb-1">The Greeting Note</h2>
+            <p class="text-xs text-gray-500 uppercase tracking-widest mb-10">Click the letterhead below to read</p>
+            
+            <div id="envelope" class="w-full bg-gradient-to-b from-gray-900 to-purple-950/40 p-8 rounded-2xl border border-white/5 text-left neon-glow-pink transform transition duration-500 hover:scale-[1.01] cursor-pointer" onclick="toggleLetterOpen()">
+                <div class="flex justify-between items-center border-b border-white/10 pb-4 mb-4">
+                    <div>
+                        <h3 class="cursive text-3xl text-pink-400">Meri Pyaari Madam Ji🥰,</h3>
+                        <p class="text-[10px] text-gray-400 uppercase tracking-widest mt-1">This's from the one who loves you the most</p>
+                    </div>
+                    <i id="letter-icon" class="fas fa-envelope text-2xl text-purple-400 transition-transform duration-500"></i>
+                </div>
+                
+                <div id="letter-content" class="max-h-0 overflow-hidden transition-all duration-700 ease-in-out opacity-0 text-sm leading-relaxed text-gray-300 space-y-4">
+                    <p>Happiesttttt Birthday My DHARAMPATNII! When I look back at everything, one thing remains absolutely constant: you are the greatest thing that ever happened to me.</p>
+                    <p>Your smile instantly cures my worst days, Kasam se.. your laughter is my favorite sound track in this entire world, and your heart is a safe haven I never want to leave.</p>
+                    <p>Thank you for your warmth, your unwavering support, and for simply being who you are. Today belongs entirely to you. Let's make it unforgettable😁💓.</p>
+                    <div class="pt-4 border-t border-white/5 flex justify-between items-center text-xs text-gray-400">
+                        <span>MASS❤️RUBY,</span>
+                        <span class="cursive text-xl text-pink-400">~Your One & Only Swamii(Mass)</span>
+                    </div>
+                </div>
+            </div>
+
+            <button onclick="showPage('timeline')" class="mt-10 px-6 py-3 bg-white/5 border border-white/10 rounded-full text-xs font-semibold tracking-widest uppercase hover:bg-white/10 transition cursor-pointer">
+                Our Story So Far <i class="fas fa-arrow-right ml-2 text-pink-400"></i>
+            </button>
+        </section>
+
+        <!-- SECTION 3: MILESTONE CHRONICLES -->
+        <section id="timeline" class="page-section flex-col items-center w-full max-w-4xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold mb-2">Our Chapters Together</h2>
+                <p class="text-sm text-gray-400 max-w-md mx-auto">Every single second with you has been an absolute core memory. Here are some milestones we carved out together.</p>
+            </div>
+
+            <div class="relative w-full timeline-line flex flex-col space-y-12">
+                <!-- Chapter 1 -->
+                <div class="relative flex flex-col md:flex-row items-center justify-between w-full md:left-timeline group">
+                    <div class="hidden md:block w-[45%]"></div>
+                    <div class="absolute left-1/2 transform -translate-x-1/2 w-4 h-4 rounded-full bg-pink-500 border-4 border-gray-950 z-20 group-hover:scale-125 transition"></div>
+                    <div class="w-full md:w-[45%] bg-white/5 p-6 rounded-2xl border border-white/5 pl-10 md:pl-6 hover:border-pink-500/20 transition duration-300">
+                        <span class="text-xs text-pink-400 font-bold uppercase tracking-wider block mb-1">Chapter 01</span>
+                        <h4 class="text-lg font-bold mb-2">Where It All Began</h4>
+                        <p class="text-sm text-gray-400 leading-relaxed">The day our universes collided. Everything started changing for the better the day I saw you for the first time & the second we started talking.</p>
+                    </div>
+                </div>
+                <!-- Chapter 2 -->
+                <div class="relative flex flex-col md:flex-row-reverse items-center justify-between w-full md:right-timeline group">
+                    <div class="hidden md:block w-[45%]"></div>
+                    <div class="absolute left-1/2 transform -translate-x-1/2 w-4 h-4 rounded-full bg-purple-500 border-4 border-gray-950 z-20 group-hover:scale-125 transition"></div>
+                    <div class="w-full md:w-[45%] bg-white/5 p-6 rounded-2xl border border-white/5 pl-10 md:pl-6 hover:border-purple-500/20 transition duration-300">
+                        <span class="text-xs text-purple-400 font-bold uppercase tracking-wider block mb-1">Chapter 02</span>
+                        <h4 class="text-lg font-bold mb-2">The Comfort and Conversations</h4>
+                        <p class="text-sm text-gray-400 leading-relaxed">Late-night talks, endless fights, inside jokes, and discovering that we share the exact same wavelength.</p>
+                    </div>
+                </div>
+                <!-- Chapter 3 -->
+                <div class="relative flex flex-col md:flex-row items-center justify-between w-full md:left-timeline group">
+                    <div class="hidden md:block w-[45%]"></div>
+                    <div class="absolute left-1/2 transform -translate-x-1/2 w-4 h-4 rounded-full bg-indigo-500 border-4 border-gray-950 z-20 group-hover:scale-125 transition"></div>
+                    <div class="w-full md:w-[45%] bg-white/5 p-6 rounded-2xl border border-white/5 pl-10 md:pl-6 hover:border-indigo-500/20 transition duration-300">
+                        <span class="text-xs text-indigo-400 font-bold uppercase tracking-wider block mb-1">Chapter 03</span>
+                        <h4 class="text-lg font-bold mb-2">The Day</h4>
+                        <p class="text-sm text-gray-400 leading-relaxed">This birthday is just another gorgeous milestone in a lifetime full of them that I want to spend right beside you.</p>
+                    </div>
+                </div>
+                <!-- Chapter 4 -->
+                <div class="relative flex flex-col md:flex-row-reverse items-center justify-between w-full md:right-timeline group">
+                    <div class="hidden md:block w-[45%]"></div>
+                    <div class="absolute left-1/2 transform -translate-x-1/2 w-4 h-4 rounded-full bg-purple-500 border-4 border-gray-950 z-20 group-hover:scale-125 transition"></div>
+                    <div class="w-full md:w-[45%] bg-white/5 p-6 rounded-2xl border border-white/5 pl-10 md:pl-6 hover:border-purple-500/20 transition duration-300">
+                        <span class="text-xs text-purple-400 font-bold uppercase tracking-wider block mb-1">Chapter 04</span>
+                        <h4 class="text-lg font-bold mb-2">To the Future</h4>
+                        <p class="text-sm text-gray-400 leading-relaxed">I know many things are going on at the backend, But dont worry I'll be always holding your hand and never let you feel alone in any situation.</p>
+                    </div>
+                </div>
+            </div>
+
+            <button onclick="showPage('capsules')" class="mt-14 px-8 py-3.5 bg-gradient-to-r from-purple-600 to-indigo-600 rounded-full text-xs font-bold tracking-widest uppercase shadow-lg shadow-purple-500/10 hover:scale-105 transition cursor-pointer mx-auto">
+                Open Special Wishes <i class="fas fa-key ml-2"></i>
+            </button>
+        </section>
+
+        <!-- SECTION 4: INTERACTIVE WISHES, MEMORY CAPSULES & CHECKLIST -->
+        <section id="capsules" class="page-section flex-col items-center max-w-4xl mx-auto w-full">
+            <div class="text-center mb-6">
+                <span class="text-pink-500 text-4xl mb-2 block"><i class="fas fa-crown"></i></span>
+                <h2 class="text-3xl font-bold mb-1">May All Your Wishes Come True</h2>
+                <p class="text-sm text-gray-400 max-w-xl mx-auto">Here's to another year of laughs, beautiful memories, and deeper love. Happy Birthday, beautiful!</p>
+            </div>
+
+            <!-- RESTORED: Memory & Wishes Grid from First Code -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 w-full mb-10">
+                <div class="bg-white/5 p-6 rounded-2xl border border-white/5 flex flex-col items-center justify-center min-h-[150px] group hover:border-pink-500/30 transition duration-300">
+                    <i class="fas fa-heart text-pink-400 text-3xl mb-3 group-hover:scale-110 transition"></i>
+                    <h4 class="font-semibold mb-1 text-sm">To More Adventures</h4>
+                    <p class="text-xs text-gray-500 text-center">Exploring new situations hand-in-hand.</p>
+                </div>
+                <div class="bg-white/5 p-6 rounded-2xl border border-white/5 flex flex-col items-center justify-center min-h-[150px] group hover:border-pink-500/30 transition duration-300">
+                    <i class="fas fa-mug-hot text-purple-400 text-3xl mb-3 group-hover:scale-110 transition"></i>
+                    <h4 class="font-semibold mb-1 text-sm">To Endless Fights🥱</h4>
+                    <p class="text-xs text-gray-500 text-center">And deep midnight talks😍.</p>
+                </div>
+                <div class="bg-white/5 p-6 rounded-2xl border border-white/5 flex flex-col items-center justify-center min-h-[150px] group hover:border-pink-500/30 transition duration-300">
+                    <i class="fas fa-infinity text-blue-400 text-3xl mb-3 group-hover:scale-110 transition"></i>
+                    <h4 class="font-semibold mb-1 text-sm">To Infinity & Beyond♾️</h4>
+                    <p class="text-xs text-gray-500 text-center">Through every single season of life, I want to be only yours❤️‍🩹</p>
+                </div>
+            </div>
+
+            <!-- Secondary Grid: Micro Capsules & Checklist -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 w-full mb-8">
+                <!-- Box 1: Interactive List Checking -->
+                <div class="bg-white/5 p-6 rounded-2xl border border-white/5">
+                    <h3 class="font-bold text-pink-400 mb-4 flex items-center text-sm uppercase tracking-wider">
+                        <i class="fas fa-tasks mr-2"></i> Our Checklist Forever
+                    </h3>
+                    <div class="space-y-3 text-sm text-left">
+                        <label class="flex items-center space-x-3 cursor-pointer group p-1.5 rounded hover:bg-white/5">
+                            <input type="checkbox" class="accent-pink-500 w-4 h-4 rounded" checked disabled>
+                            <span class="line-through text-gray-500">Steal Mass's heart completely 💖</span>
+                        </label>
+                        <label class="flex items-center space-x-3 cursor-pointer group p-1.5 rounded hover:bg-white/5">
+                            <input type="checkbox" class="accent-pink-500 w-4 h-4 rounded">
+                            <span>Endless fights and love😜</span>
+                        </label>
+                        <label class="flex items-center space-x-3 cursor-pointer group p-1.5 rounded hover:bg-white/5">
+                            <input type="checkbox" class="accent-pink-500 w-4 h-4 rounded">
+                            <span>Travel around the world together ✈️</span>
+                        </label>
+                        <label class="flex items-center space-x-3 cursor-pointer group p-1.5 rounded hover:bg-white/5">
+                            <input type="checkbox" class="accent-pink-500 w-4 h-4 rounded">
+                            <span>Grow old and annoy each other indefinitely 👵👴</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Box 2: Click to Open Small Micro-Notes -->
+                <div class="bg-white/5 p-6 rounded-2xl border border-white/5 flex flex-col justify-between">
+                    <div>
+                        <h3 class="font-bold text-purple-400 mb-2 flex items-center text-sm uppercase tracking-wider">
+                            <i class="fas fa-cookie-bite mr-2"></i> Hidden Message Capsule
+                        </h3>
+                        <p class="text-xs text-gray-400 mb-4">Click the button below to unpack a special encrypted micro-message.</p>
+                    </div>
+                    <div class="bg-black/30 p-4 rounded-xl min-h-[70px] flex items-center justify-center text-xs text-center border border-white/5 italic text-purple-200" id="capsule-display">
+                        "Your message capsule is sealed tight..."
+                    </div>
+                    <button onclick="revealCapsule()" class="mt-4 w-full py-2 bg-purple-500/10 hover:bg-purple-500/20 text-purple-300 font-semibold text-xs tracking-wider uppercase rounded-xl border border-purple-500/20 transition cursor-pointer">
+                        Unseal Micro-Message
+                    </button>
+                </div>
+            </div>
+
+            <button onclick="showPage('game')" class="px-8 py-3.5 bg-gradient-to-r from-pink-500 to-purple-600 rounded-full text-xs font-bold tracking-widest uppercase hover:scale-105 transition cursor-pointer">
+                Go to Arcade Game <i class="fas fa-gamepad ml-2"></i>
+            </button>
+        </section>
+
+        <!-- SECTION 5: RETRO ARCADE COMPONENT -->
+        <section id="game" class="page-section flex-col items-center text-center max-w-xl mx-auto w-full">
+            <h2 class="text-3xl font-bold mb-1">The Birthday Catcher</h2>
+            <p class="text-xs text-gray-400 mb-6 max-w-sm mx-auto">Use the left/right arrow buttons or your keyboard to gather 15 tokens of love!</p>
+            
+            <div class="w-full max-w-[380px] flex justify-between items-center mb-3 px-2 text-xs font-semibold tracking-widest uppercase">
+                <div class="text-pink-400">Score: <span id="game-score-val" class="font-bold text-base">0</span> / 15</div>
+                <div id="game-alert" class="text-purple-400 animate-pulse">Catch hearts & cakes</div>
+            </div>
+
+            <canvas id="arcadeCanvas" width="380" height="380" class="max-w-full bg-gray-900/60 rounded-2xl border border-white/5 shadow-2xl"></canvas>
+
+            <div class="flex space-x-3 mt-4 w-full max-w-[380px]">
+                <button id="leftPaddle" class="flex-1 py-4 bg-white/5 border border-white/5 rounded-xl hover:bg-white/10 active:bg-pink-500/10 transition text-lg cursor-pointer"><i class="fas fa-chevron-left"></i></button>
+                <button id="rightPaddle" class="flex-1 py-4 bg-white/5 border border-white/5 rounded-xl hover:bg-white/10 active:bg-pink-500/10 transition text-lg cursor-pointer"><i class="fas fa-chevron-right"></i></button>
+            </div>
+
+            <button id="to-reasons-btn" onclick="showPage('reasons')" class="hidden mt-8 px-8 py-3.5 bg-gradient-to-r from-emerald-500 to-teal-500 text-gray-950 font-bold rounded-full text-xs tracking-widest uppercase shadow-xl hover:scale-105 transition cursor-pointer">
+                Unlock Final Page <i class="fas fa-unlock ml-2"></i>
+            </button>
+        </section>
+
+        <!-- SECTION 6: LOOP REASON ENGINE -->
+        <section id="reasons" class="page-section flex-col items-center text-center max-w-xl mx-auto w-full">
+            <span class="text-3xl text-pink-500 mb-2 block animate-bounce"><i class="fas fa-sparkles"></i></span>
+            <h2 class="text-3xl font-bold mb-1">Why I Love You</h2>
+            <p class="text-xs text-gray-400 mb-10 tracking-wider">Some of my favorite things about you</p>
+
+            <div class="w-full bg-white/5 border border-white/5 rounded-3xl p-8 min-h-[160px] flex items-center justify-center neon-glow-pink mb-6 transform transition">
+                <p id="reason-text" class="text-base md:text-lg font-medium text-pink-100 italic leading-relaxed">
+                    "Click the button below to generate a reason..."
+                </p>
+            </div>
+
+            <button onclick="generateNewReason()" class="px-6 py-3.5 bg-white text-gray-950 rounded-full text-xs font-bold tracking-widest uppercase hover:bg-pink-100 transition shadow-lg cursor-pointer">
+                Give Me Another Reason <i class="fas fa-redo ml-2 text-xs"></i>
+            </button>
+        </section>
+
+    </main>
+
+    <!-- Footer System -->
+    <footer class="w-full text-center py-6 text-[10px] text-gray-600 tracking-[0.2em] uppercase border-t border-white/5 z-10">
+        Created with <i class="fas fa-heart text-pink-600 mx-1"></i> for you onlyy🥰.
+    </footer>
+
+    <!-- Master Scripts -->
+    <script>
+        // --- ROUTER TRANSITIONS ---
+        function showPage(pageId) {
+            document.querySelectorAll('.page-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            const targetSection = document.getElementById(pageId);
+            if(targetSection) {
+                targetSection.classList.add('active');
+            }
+            if(pageId === 'game') {
+                runArcadeGame();
+            }
+        }
+
+        // --- PASSWORD VAULT SYSTEM WITH CONFETTI ---
+        function verifyAccess() {
+            const d = document.getElementById('pass-day').value.trim();
+            const m = document.getElementById('pass-month').value.trim();
+            const err = document.getElementById('gate-error');
+
+            if(d === '30' && m === '05') {
+                confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } });
+                document.getElementById('main-nav').classList.remove('hidden');
+                showPage('intro');
+            } else {
+                err.innerText = "Error: Apna janamdin bhi bhul gye?😒. Hint: Use your birth day and month numbers (DD/MM).";
+                err.classList.remove('opacity-0');
+            }
+        }
+
+        // --- INTERACTIVE LETTER BEHAVIOR ---
+        let isLetterOpen = false;
+        function toggleLetterOpen() {
+            const letter = document.getElementById('letter-content');
+            const icon = document.getElementById('letter-icon');
+            if(!isLetterOpen) {
+                letter.style.maxHeight = "500px";
+                letter.style.opacity = "1";
+                icon.className = "fas fa-envelope-open text-2xl text-pink-400 rotate-12";
+                isLetterOpen = true;
+            } else {
+                letter.style.maxHeight = "0px";
+                letter.style.opacity = "0";
+                icon.className = "fas fa-envelope text-2xl text-purple-400";
+                isLetterOpen = false;
+            }
+        }
+
+        // --- ENCRYPTED MICRO CAPSULE ARRAY ---
+        const microNotes = [
+            "You are my absolute safe place in this messy world. Safe & sound. 🏡",
+            "Kasam se, your cute laughing face completely resets any bad mood I have. 😍",
+            "I am incredibly proud to call you my Dharampatni. Forever and always. 💍",
+            "No matter how heavy the backend engine of life gets, your Swamii is holding your hand. 🤝",
+            "You have the sweetest heart I have ever seen. Never let the world change that. 💗"
+        ];
+        function revealCapsule() {
+            const box = document.getElementById('capsule-display');
+            const note = microNotes[Math.floor(Math.random() * microNotes.length)];
+            box.style.opacity = "0";
+            setTimeout(() => {
+                box.innerText = note;
+                box.style.opacity = "1";
+                confetti({ particleCount: 20, spread: 30, colors: ['#a855f7', '#ec4899'] });
+            }, 200);
+        }
+
+        // --- ARCADE GAME ENGINE ---
+        let isGameRunning = false;
+        function runArcadeGame() {
+            if(isGameRunning) return;
+            isGameRunning = true;
+
+            const canvas = document.getElementById('arcadeCanvas');
+            const ctx = canvas.getContext('2d');
+            const pointsLabel = document.getElementById('game-score-val');
+            const alertLabel = document.getElementById('game-alert');
+            const winBtn = document.getElementById('to-reasons-btn');
+
+            let currentPoints = 0;
+            let activeGame = true;
+
+            const player = {
+                x: canvas.width / 2 - 40,
+                y: canvas.height - 30,
+                w: 80,
+                h: 14,
+                step: 45
+            };
+
+            let particles = [];
+            const glyphs = ['❤️', '🎂', '💓', '💖', '💗'];
+
+            function produceParticle() {
+                if(!activeGame) return;
+                const x = Math.random() * (canvas.width - 30);
+                const glyph = glyphs[Math.floor(Math.random() * glyphs.length)];
+                particles.push({ x, y: 0, glyph, step: 2.0 + Math.random() * 2.5 });
+                setTimeout(produceParticle, 850);
+            }
+
+            window.addEventListener('keydown', function(e) {
+                if(e.key === 'ArrowLeft' && player.x > 0) player.x -= player.step;
+                if(e.key === 'ArrowRight' && player.x < canvas.width - player.w) player.x += player.step;
+            });
+
+            document.getElementById('leftPaddle').addEventListener('click', () => {
+                if(player.x > 0) player.x -= player.step;
+            });
+            document.getElementById('rightPaddle').addEventListener('click', () => {
+                if(player.x < canvas.width - player.w) player.x += player.step;
+            });
+
+            function engineLoop() {
+                if(!activeGame) return;
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                ctx.fillStyle = '#ec4899';
+                ctx.beginPath();
+                ctx.roundRect(player.x, player.y, player.w, player.h, 6);
+                ctx.fill();
+
+                for(let i=0; i<particles.length; i++) {
+                    let p = particles[i];
+                    p.y += p.step;
+
+                    ctx.font = "22px Arial";
+                    ctx.fillText(p.glyph, p.x, p.y);
+
+                    if(p.y >= player.y && p.y <= player.y + player.h && p.x >= player.x - 12 && p.x <= player.x + player.w + 12) {
+                        particles.splice(i, 1);
+                        currentPoints++;
+                        pointsLabel.innerText = currentPoints;
+                        i--;
+
+                        if(currentPoints === 15) {
+                            activeGame = false;
+                            var end = Date.now() + (2 * 1000);
+                            (function frame() {
+                                confetti({ particleCount: 3, angle: 60, spread: 55, origin: { x: 0 } });
+                                confetti({ particleCount: 3, angle: 120, spread: 55, origin: { x: 1 } });
+                                if (Date.now() < end) { requestAnimationFrame(frame); }
+                            }());
+
+                            alertLabel.innerText = "Challenge Beaten! 🥳🎉";
+                            alertLabel.className = "text-emerald-400 font-bold tracking-wider";
+                            winBtn.classList.remove('hidden');
+                        }
+                        continue;
+                    }
+                    if(p.y > canvas.height) {
+                        particles.splice(i, 1);
+                        i--;
+                    }
+                }
+                requestAnimationFrame(engineLoop);
+            }
+            produceParticle();
+            engineLoop();
+        }
+
+        // --- REASONS ENGINE ARRAY ---
+        const romanticReasons = [
+            "The way your eyes look when you are laughing at something funny.",
+            "You feel like home: Because no matter where we are, as long as I'm with you, I feel like I'm exactly where I belong",
+            "How incredibly safe and comfortable it feels just to be around you.",
+            "You are my anchor: Because in a world where everything keeps changing, you are my absolute favorite constant.",
+            "Our connection: The way we can talk about absolutely everything for hours, or just sit in total, comfortable silence together.",
+            "The soft, gentle way you care for me even when things get overwhelming.",
+            "Your eyes: The way you look at me. It makes me feel completely seen, safe, and loved without you saying a single word.",
+            "The fact that you are simultaneously my absolute best friend and the love of my life.",
+            "How you support my dreams completely without a single doubt.",
+            "You changed my world: Because I can't look at my future anymore without seeing you standing right by my side.",
+            "The comforting sound of your voice when we are talking late into the night.",
+            "Your beautiful heart that always searches for the absolute best in everyone.",
+            "The missing piece: Because before you, I didn't realize life could actually feel this complete."
+        ];
+
+        function generateNewReason() {
+            const display = document.getElementById('reason-text');
+            const randomPick = romanticReasons[Math.floor(Math.random() * romanticReasons.length)];
+            
+            display.style.opacity = "0";
+            setTimeout(() => {
+                display.innerText = `"${randomPick}"`;
+                display.style.opacity = "1";
+            }, 200);
+        }
+    </script>
+</body>
+</html>
